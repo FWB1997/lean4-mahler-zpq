@@ -1,0 +1,28 @@
+name = "mahler_zpq"
+defaultTargets = ["AdelicTransfer", "AdelicTransferMathlib", "MahlerZPQ"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+maxHeartbeats = 800000
+
+# Pinned to the exact Mathlib v4.36.0 release matching lean-toolchain.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "AdelicTransfer"
+roots = ["AdelicTransfer.QRat", "AdelicTransfer.PaperI"]
+
+[[lean_lib]]
+name = "AdelicTransferMathlib"
+roots = [
+  "AdelicTransferMathlib.PaperI.ComplexOp",
+  "AdelicTransferMathlib.PaperI.LogAndPoisson",
+  "AdelicTransferMathlib.PaperI.MainTheorems"
+]
+
+[[lean_lib]]
+name = "MahlerZPQ"

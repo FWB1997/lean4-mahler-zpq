@@ -1,0 +1,38 @@
+name: Lean 4 Formal Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and pinned Lean 4.36.0 toolchain
+        shell: bash
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch prebuilt Mathlib olean cache
+        shell: bash
+        run: lake exe cache get
+
+      - name: Build all Lean 4 libraries and proofs
+        shell: bash
+        run: |
+          lean --version
+          lake build
+
+      - name: Run zero-sorry and foundational-axiom audit
+        shell: bash
+        run: python3 scripts/verify_lean4_repo.py --allow-mathlib
+
+      - name: Run standalone exact-rational constant checks
+        shell: bash
+        run: python3 scripts/verify_constants.py
