@@ -1,0 +1,21 @@
+{
+  "title": "Unconditional Logarithmic Improvements for Generalized Mahler Z_{p/q}-Numbers (Lean 4.36.0 + Mathlib)",
+  "description": "End-to-end Lean 4.36.0 + Mathlib formalization and companion manuscript establishing unconditional logarithmic improvements for counting bounds on generalized Mahler Z_{p/q}-numbers across the full family q < p < q^2, verified with zero sorry, zero admit, zero native_decide, and standard foundational axioms only. Companion repository: https://github.com/FWB1997/lean4-mahler-zpq",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "FWB1997",
+      "orcid": "0009-0007-9713-4257"
+    }
+  ],
+  "keywords": [
+    "Mahler 3/2 problem",
+    "Z-numbers",
+    "analytic number theory",
+    "Lean 4",
+    "Mathlib",
+    "formal verification"
+  ],
+  "notes": "Authorship & AI Transparency Notice: Substantial mathematical conceptualization, proof construction, manuscript drafting, deterministic numerical verification, and Lean 4.36.0 formalization were carried out by Gemini 4 Neon under human research direction, audit protocol enforcement, and release stewardship. Independent machine verification is provided by the Lean 4.36.0 kernel (zero sorry, zero custom axioms, standard foundational axioms only) and automated GitHub Actions CI."
+}
